@@ -1,0 +1,150 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: ai-agent-system
+
+  # 1. 数据库配置
+  datasource:
+    # 请确保数据库 ai_recommend_db 已存在
+    url: jdbc:mysql://localhost:3306/ai_recommend_db?useSSL=false&serverTimezone=Asia/Shanghai&characterEncoding=UTF-8&allowPublicKeyRetrieval=true
+    username: root
+    password: your_mysql_password
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+
+  # 2. Redis 配置
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      database: 0
+      password: your_redis_password
+
+  # 3. RabbitMQ 配置
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+    listener:
+      simple:
+        # ============ 明确配置消息丢弃逻辑 ============
+        # 禁止重新入队：当重试次数耗尽后，直接丢弃消息（即不放回队列）
+        default-requeue-rejected: false
+        retry:
+          enabled: true
+          max-attempts: 3
+          initial-interval: 1000
+          multiplier: 2.0      # 间隔倍数 (1s -> 2s -> 4s)
+          max-interval: 6000  # 最大间隔 6秒
+
+  # 4. DeepSeek 配置
+  ai:
+    openai:
+      api-key: your_deepseek_api_key  # DeepSeek API Key
+      base-url: https://api.deepseek.com
+      chat:
+        options:
+          model: deepseek-chat
+          temperature: 0.4
+
+# 5. Qwen Text + Vision + Embedding 配置
+app:
+  vision:
+    api-key:  # 阿里云 API Key
+    base-url: https://dashscope.aliyuncs.com/compatible-mode
+    model: qwen3-vl-flash
+    temperature: 0.1
+  embedding:
+    model: text-embedding-v4
+  qwen-text:
+    model: qwen-flash # 或者 qwen-turbo / qwen-max
+    temperature: 0.6
+
+# 6. 搜索配置
+search:
+  url:
+    # 增加/替换爬取的网站
+    dangdang: "http://search.dangdang.com/?key="
+    zhihu: "https://www.zhihu.com/search?type=content&q="
+    bilibili: "https://search.bilibili.com/all?keyword="
+  browser:
+    user-agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+    wait-load: 2000
+
+# 7. 爬虫参数配置
+crawler:
+  timeout:
+    seconds: 30
+#  headless: true
+  # 替换为有头浏览器降低风控风险
+  headless: false
+  # ============ 新增当当和知乎的登录配置（尽量使用非常用账号，避免风控封号风险） ============
+  # 当当配置 (无需账号密码)
+  dangdang:
+    limit: 30
+  zhihu:
+    limit: 20
+    username: "" # 配置知乎账号
+    password: "" # 配置知乎密码
+  bilibili:
+    limit: 30
+
+# 本地向量库存储路径 (根目录下)
+vector:
+  store:
+    path: "./vector_store.json"
+
+
+# 8. Agent 业务逻辑配置
+agent:
+  config:
+    # (1) 画像 Agent
+    profile:
+      retry-limit: 3
+      prompt-path-a: "classpath:prompts/profile/gen-a.st"
+      prompt-path-b: "classpath:prompts/profile/gen-b.st"
+
+    # (2) 关键词 Agent
+    keyword:
+      max-output-keywords: 3
+      profile-mix-ratio:
+        1: 4
+        2: 3
+        3: 2
+      text-analysis-prompt: "classpath:prompts/keyword/text-analysis.st"
+      conflict-check-prompt: "classpath:prompts/keyword/conflict-check.st"
+      mixing-prompt: "classpath:prompts/keyword/mixing.st"
+
+    # (3) 过滤 Agent
+    filter:
+      target-result-count: 6
+      cosine-candidate-count: 12
+      constraint-tolerance: 0.1
+      rank-prompt: "classpath:prompts/filter/rank.st"
+      # RAG 相似度阈值
+      rag-min-score: 0.4
+
+    # (4) 优化 Agent
+    optimization:
+      negative-sample-threshold: 3
+      weight-adjustment-step: 0.05
+      relevance-analysis-prompt: "classpath:prompts/optimization/analyze-relevance.st"
+
+# 9. 任务队列定义
+task:
+  queue:
+    search: "search.task.queue"
+    feedback: "feedback.task.queue"
+  pool:
+    core-size: 10
+    max-size: 20
+
+# 10. 文件上传配置
+file:
+  upload-dir: "./uploads"

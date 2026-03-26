@@ -1,0 +1,32 @@
+# Backend
+recommendAgents/target/
+recommendAgents/uploads/
+recommendAgents/vector_store.json
+*.jar
+*.class
+
+# Frontend
+ai-agent-frontend/node_modules/
+ai-agent-frontend/dist/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.project
+.classpath
+.settings/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+backend.log
+
+# Local config
+SETUP_PROGRESS.md
+
+# Claude Code
+.claude/
