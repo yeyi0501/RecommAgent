@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 body {
-    background-color: #0a0a0c;
-    color: #e2e8f0;
+    background-color: #FFFDF7;
+    color: #1f2937;
 }
 
 /* 自定义滚动条样式 */
@@ -13,16 +13,16 @@ body {
     background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-    background: #333;
+    background: #d1d5db;
     border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-    background: #555;
+    background: #9ca3af;
 }
 
 .custom-scrollbar::-webkit-scrollbar {
     width: 4px;
 }
 .custom-scrollbar::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(0, 0, 0, 0.1);
 }

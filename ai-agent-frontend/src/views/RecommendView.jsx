@@ -89,7 +89,7 @@ export default function RecommendView({
                         initial={{ opacity: 0, y: -10 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -10 }}
-                        className="bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 px-4 py-3 rounded-xl flex items-center justify-between shadow-lg shadow-cyan-500/10"
+                        className="bg-amber-50 border border-amber-200 text-amber-600 px-4 py-3 rounded-xl flex items-center justify-between shadow-sm"
                     >
                         <div className="flex items-center gap-2">
                             <Sparkles className="w-4 h-4 animate-pulse" />
@@ -106,19 +106,19 @@ export default function RecommendView({
                         initial={{ opacity: 0, scale: 0.95 }}
                         animate={{ opacity: 1, scale: 1 }}
                         exit={{ opacity: 0, scale: 0.95 }}
-                        className="bg-gradient-to-br from-orange-500/10 to-red-500/5 border border-orange-500/30 p-6 rounded-2xl flex flex-col gap-4 shadow-xl backdrop-blur-md"
+                        className="bg-orange-50 border border-orange-200 p-6 rounded-2xl flex flex-col gap-4 shadow-sm"
                     >
-                        <div className="flex items-center gap-3 text-orange-400">
-                            <div className="p-2 bg-orange-500/20 rounded-full">
+                        <div className="flex items-center gap-3 text-orange-500">
+                            <div className="p-2 bg-orange-100 rounded-full">
                                 <MessageCircleQuestion className="w-6 h-6" />
                             </div>
                             <span className="font-bold text-lg">需要进一步确认您的需求</span>
                         </div>
-                        <p className="text-slate-200 text-lg leading-relaxed pl-1">{clarificationQuestion}</p>
+                        <p className="text-gray-700 text-lg leading-relaxed pl-1">{clarificationQuestion}</p>
                         <div className="flex gap-3 mt-2">
                             <input
                                 type="text"
-                                className="flex-1 bg-black/30 border border-white/10 rounded-xl px-5 py-3 focus:border-orange-500/50 outline-none text-white placeholder-slate-500 transition-all"
+                                className="flex-1 bg-white border border-gray-200 rounded-xl px-5 py-3 focus:border-orange-400 outline-none text-gray-800 placeholder-gray-400 transition-all"
                                 placeholder="请输入您的具体需求..."
                                 value={clarificationReply}
                                 onChange={(e) => setClarificationReply(e.target.value)}
@@ -127,7 +127,7 @@ export default function RecommendView({
                             />
                             <button
                                 onClick={handleClarificationSubmit}
-                                className="bg-orange-500 hover:bg-orange-400 text-black font-bold px-8 py-3 rounded-xl transition-all hover:scale-105 active:scale-95 shadow-lg shadow-orange-500/20"
+                                className="bg-orange-500 hover:bg-orange-400 text-white font-bold px-8 py-3 rounded-xl transition-all hover:scale-105 active:scale-95 shadow-lg shadow-orange-500/20"
                             >
                                 发送
                             </button>
@@ -136,24 +136,24 @@ export default function RecommendView({
                 )}
             </AnimatePresence>
 
-            <div className="bg-white/5 border border-white/10 rounded-3xl p-5 flex flex-col md:flex-row items-stretch gap-4 backdrop-blur-xl relative z-10">
-                <div className="flex bg-black/20 rounded-2xl p-1.5 shrink-0 overflow-x-auto border border-white/5">
+            <div className="bg-white border border-gray-200 rounded-3xl p-5 flex flex-col md:flex-row items-stretch gap-4 shadow-sm relative z-10">
+                <div className="flex bg-gray-100 rounded-2xl p-1.5 shrink-0 overflow-x-auto border border-gray-200">
                     <button
                         onClick={() => handleSearchTypeChange('COMMODITY')}
-                        className={`px-5 py-3 rounded-xl text-sm font-medium transition-all flex items-center space-x-2 whitespace-nowrap ${searchType === 'COMMODITY' ? 'bg-white text-black shadow-lg scale-100' : 'text-slate-400 hover:text-white hover:bg-white/10 scale-95'}`}
+                        className={`px-5 py-3 rounded-xl text-sm font-medium transition-all flex items-center space-x-2 whitespace-nowrap ${searchType === 'COMMODITY' ? 'bg-amber-500 text-white shadow-lg scale-100' : 'text-gray-500 hover:text-gray-800 hover:bg-white scale-95'}`}
                     >
                         <ShoppingBag className="w-4 h-4" /> <span>当当购物</span>
                     </button>
                     <button
                         onClick={() => handleSearchTypeChange('VIDEO')}
-                        className={`px-5 py-3 rounded-xl text-sm font-medium transition-all flex items-center space-x-2 whitespace-nowrap ${searchType === 'VIDEO' ? 'bg-white text-black shadow-lg scale-100' : 'text-slate-400 hover:text-white hover:bg-white/10 scale-95'}`}
+                        className={`px-5 py-3 rounded-xl text-sm font-medium transition-all flex items-center space-x-2 whitespace-nowrap ${searchType === 'VIDEO' ? 'bg-amber-500 text-white shadow-lg scale-100' : 'text-gray-500 hover:text-gray-800 hover:bg-white scale-95'}`}
                     >
                         <Youtube className="w-4 h-4" /> <span>B站视频</span>
                     </button>
                     {/* ============ 新增知乎按钮 ============ */}
                     <button
                         onClick={() => handleSearchTypeChange('KNOWLEDGE')}
-                        className={`px-5 py-3 rounded-xl text-sm font-medium transition-all flex items-center space-x-2 whitespace-nowrap ${searchType === 'KNOWLEDGE' ? 'bg-white text-black shadow-lg scale-100' : 'text-slate-400 hover:text-white hover:bg-white/10 scale-95'}`}
+                        className={`px-5 py-3 rounded-xl text-sm font-medium transition-all flex items-center space-x-2 whitespace-nowrap ${searchType === 'KNOWLEDGE' ? 'bg-amber-500 text-white shadow-lg scale-100' : 'text-gray-500 hover:text-gray-800 hover:bg-white scale-95'}`}
                     >
                         <BookOpen className="w-4 h-4" /> <span>知乎探索</span>
                     </button>
@@ -170,14 +170,14 @@ export default function RecommendView({
                         />
                         <button
                             onClick={() => fileInputRef.current?.click()}
-                            className={`p-3.5 rounded-2xl border transition-all hover:scale-105 active:scale-95 shrink-0 ${selectedImage ? 'bg-cyan-500/20 border-cyan-500 text-cyan-400 shadow-[0_0_15px_rgba(6,182,212,0.3)]' : 'bg-white/5 border-white/10 text-slate-400 hover:text-white hover:bg-white/10'}`}
+                            className={`p-3.5 rounded-2xl border transition-all hover:scale-105 active:scale-95 shrink-0 ${selectedImage ? 'bg-amber-50 border-amber-400 text-amber-500 shadow-[0_0_15px_rgba(245,158,11,0.2)]' : 'bg-gray-50 border-gray-200 text-gray-400 hover:text-gray-600 hover:bg-gray-100'}`}
                             title="上传图片进行多模态搜索"
                         >
                             <ImageIcon className="w-5 h-5" />
                         </button>
 
                         <div className="relative flex-1">
-                            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-500" />
+                            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
                             <input
                                 type="text"
                                 // ============ 增加对知乎的 placeholder 提示 ============
@@ -187,7 +187,7 @@ export default function RecommendView({
                                             searchType === 'VIDEO' ? "想看什么？(如: 适合新手的健身教程)" :
                                                 "想了解什么知识？(如: 2025年AI发展趋势)")
                                 }
-                                className="w-full bg-white/5 border border-white/10 rounded-2xl py-3.5 pl-12 pr-4 focus:outline-none focus:border-cyan-500/50 focus:bg-white/10 transition-all text-white placeholder-slate-500"
+                                className="w-full bg-gray-50 border border-gray-200 rounded-2xl py-3.5 pl-12 pr-4 focus:outline-none focus:border-amber-400 focus:bg-amber-50/30 transition-all text-gray-800 placeholder-gray-400"
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
                                 onKeyDown={(e) => e.key === 'Enter' && onSearchClick()}
@@ -207,7 +207,7 @@ export default function RecommendView({
                                     <img
                                         src={URL.createObjectURL(selectedImage)}
                                         alt="Preview"
-                                        className="h-24 w-auto rounded-xl border border-white/20 shadow-xl object-cover"
+                                        className="h-24 w-auto rounded-xl border border-gray-200 shadow-md object-cover"
                                     />
                                     <button
                                         onClick={clearImage}
@@ -225,7 +225,7 @@ export default function RecommendView({
                 {loading ? (
                     <button
                         onClick={handleStopClick}
-                        className="w-full md:w-auto px-8 py-3.5 bg-red-500/10 border border-red-500/20 text-red-400 rounded-2xl font-bold hover:bg-red-500/20 transition-all hover:scale-[1.02] active:scale-95 flex items-center justify-center space-x-2 shrink-0 self-start md:h-[58px] animate-pulse"
+                        className="w-full md:w-auto px-8 py-3.5 bg-red-50 border border-red-200 text-red-500 rounded-2xl font-bold hover:bg-red-100 transition-all hover:scale-[1.02] active:scale-95 flex items-center justify-center space-x-2 shrink-0 self-start md:h-[58px] animate-pulse"
                     >
                         <XCircle className="w-5 h-5" />
                         <span>停止生成</span>
@@ -234,7 +234,7 @@ export default function RecommendView({
                     <button
                         disabled={!searchQuery && !selectedImage}
                         onClick={onSearchClick}
-                        className="w-full md:w-auto px-8 py-3.5 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-2xl font-bold disabled:opacity-50 disabled:cursor-not-allowed hover:shadow-lg hover:shadow-cyan-500/20 transition-all hover:scale-[1.02] active:scale-95 flex items-center justify-center space-x-2 text-white shadow-md shrink-0 self-start md:h-[58px]"
+                        className="w-full md:w-auto px-8 py-3.5 bg-gradient-to-r from-amber-500 to-yellow-500 rounded-2xl font-bold disabled:opacity-50 disabled:cursor-not-allowed hover:shadow-lg hover:shadow-amber-500/20 transition-all hover:scale-[1.02] active:scale-95 flex items-center justify-center space-x-2 text-white shadow-md shrink-0 self-start md:h-[58px]"
                     >
                         <Sparkles className="w-5 h-5" />
                         <span>AI 检索</span>
@@ -244,11 +244,11 @@ export default function RecommendView({
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 min-h-[200px]">
                 {results.length === 0 && !loading && !clarificationQuestion && (
-                    <div className="col-span-full flex flex-col items-center justify-center py-20 border-2 border-dashed border-white/5 rounded-3xl bg-white/[0.02]">
-                        <div className="p-4 bg-white/5 rounded-full mb-4">
-                            <Sparkles className="w-8 h-8 text-slate-600" />
+                    <div className="col-span-full flex flex-col items-center justify-center py-20 border-2 border-dashed border-gray-200 rounded-3xl bg-gray-50/50">
+                        <div className="p-4 bg-gray-100 rounded-full mb-4">
+                            <Sparkles className="w-8 h-8 text-gray-400" />
                         </div>
-                        <p className="text-slate-500 font-medium">Agent 等待指令中...</p>
+                        <p className="text-gray-400 font-medium">Agent 等待指令中...</p>
                     </div>
                 )}
 
@@ -258,43 +258,43 @@ export default function RecommendView({
                         initial={{ opacity: 0, x: -20 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ delay: idx * 0.05 }}
-                        className="group bg-white/5 border border-white/10 rounded-3xl p-6 hover:bg-white/10 hover:border-cyan-500/30 transition-all flex flex-col justify-between relative overflow-hidden"
+                        className="group bg-white border border-gray-200 rounded-3xl p-6 hover:bg-amber-50/30 hover:border-amber-300 transition-all flex flex-col justify-between relative overflow-hidden shadow-sm"
                     >
-                        <div className="absolute top-0 right-0 w-32 h-32 bg-cyan-500/5 rounded-bl-full -mr-10 -mt-10 pointer-events-none transition-all group-hover:bg-cyan-500/10" />
+                        <div className="absolute top-0 right-0 w-32 h-32 bg-amber-100/30 rounded-bl-full -mr-10 -mt-10 pointer-events-none transition-all group-hover:bg-amber-100/60" />
 
                         <div className="space-y-4 relative z-10">
                             <div className="flex justify-between items-start">
-                                <span className="px-2.5 py-1 rounded-lg bg-black/20 text-[10px] text-slate-400 font-mono uppercase border border-white/5 tracking-wider backdrop-blur-md">
+                                <span className="px-2.5 py-1 rounded-lg bg-gray-100 text-[10px] text-gray-500 font-mono uppercase border border-gray-200 tracking-wider">
                                     {item.source || 'UNKNOWN'}
                                 </span>
-                                <span className="text-cyan-400 font-mono font-bold text-lg drop-shadow-[0_0_10px_rgba(34,211,238,0.3)]">
+                                <span className="text-amber-600 font-mono font-bold text-lg">
                                     {renderMetric(item)}
                                 </span>
                             </div>
 
                             <div>
-                                <h3 className="font-medium text-lg leading-snug group-hover:text-cyan-300 transition-colors line-clamp-2 text-slate-100">
+                                <h3 className="font-medium text-lg leading-snug group-hover:text-amber-700 transition-colors line-clamp-2 text-gray-800">
                                     {item.title}
                                 </h3>
                                 {item.description && (
-                                    <p className="text-sm text-slate-500 mt-2 line-clamp-2 leading-relaxed">
+                                    <p className="text-sm text-gray-500 mt-2 line-clamp-2 leading-relaxed">
                                         {item.description}
                                     </p>
                                 )}
                             </div>
                         </div>
 
-                        <div className="mt-6 flex items-center justify-between relative z-10 pt-4 border-t border-white/5">
+                        <div className="mt-6 flex items-center justify-between relative z-10 pt-4 border-t border-gray-100">
                             <div className="flex space-x-2">
                                 <button
                                     onClick={() => handleClickFeedback(idx, item, 'like')}
-                                    className={`p-2.5 rounded-full transition-all active:scale-90 ${feedbackStatus[idx] === 'like' ? 'bg-green-500/20 text-green-400' : 'bg-white/5 hover:bg-white/10 text-slate-500 hover:text-green-400'}`}
+                                    className={`p-2.5 rounded-full transition-all active:scale-90 ${feedbackStatus[idx] === 'like' ? 'bg-green-100 text-green-500' : 'bg-gray-100 hover:bg-gray-200 text-gray-400 hover:text-green-500'}`}
                                 >
                                     <ThumbsUp className="w-4 h-4" />
                                 </button>
                                 <button
                                     onClick={() => handleClickFeedback(idx, item, 'dislike')}
-                                    className={`p-2.5 rounded-full transition-all active:scale-90 ${feedbackStatus[idx] === 'dislike' ? 'bg-red-500/20 text-red-400' : 'bg-white/5 hover:bg-white/10 text-slate-500 hover:text-red-400'}`}
+                                    className={`p-2.5 rounded-full transition-all active:scale-90 ${feedbackStatus[idx] === 'dislike' ? 'bg-red-100 text-red-500' : 'bg-gray-100 hover:bg-gray-200 text-gray-400 hover:text-red-500'}`}
                                 >
                                     <ThumbsDown className="w-4 h-4" />
                                 </button>
@@ -304,7 +304,7 @@ export default function RecommendView({
                                 href={item.url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex items-center space-x-1.5 text-xs font-bold uppercase tracking-widest text-slate-400 group-hover:text-white transition-colors bg-white/5 px-4 py-2 rounded-full hover:bg-cyan-500 hover:border-transparent border border-transparent"
+                                className="flex items-center space-x-1.5 text-xs font-bold uppercase tracking-widest text-gray-500 group-hover:text-gray-800 transition-colors bg-gray-100 px-4 py-2 rounded-full hover:bg-amber-500 hover:text-white border border-gray-200 hover:border-transparent"
                             >
                                 <span>前往详情</span>
                                 <ExternalLink className="w-3.5 h-3.5" />
@@ -317,7 +317,7 @@ export default function RecommendView({
             <div className="pt-12 text-center">
                 <button
                     onClick={onBack}
-                    className="px-6 py-2.5 rounded-full border border-white/10 text-slate-500 hover:text-white hover:border-white/30 hover:bg-white/5 transition-all flex items-center mx-auto space-x-2 text-sm"
+                    className="px-6 py-2.5 rounded-full border border-gray-200 text-gray-400 hover:text-gray-800 hover:border-gray-400 hover:bg-gray-50 transition-all flex items-center mx-auto space-x-2 text-sm"
                 >
                     <RefreshCw className="w-4 h-4" /> <span>返回</span>
                 </button>

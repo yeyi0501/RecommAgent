@@ -47,32 +47,32 @@ export default function QuestionnaireView({ questions, currentIdx, onAnswer, onP
             exit={{ opacity: 0, y: -20 }}
             className="space-y-8 w-full max-w-5xl mx-auto flex flex-col h-full justify-center"
         >
-            <div className="flex justify-between items-end border-b border-white/5 pb-4">
+            <div className="flex justify-between items-end border-b border-gray-200 pb-4">
                 <div>
-                    <span className="text-cyan-400 text-xs font-mono uppercase tracking-widest flex items-center gap-2">
+                    <span className="text-amber-500 text-xs font-mono uppercase tracking-widest flex items-center gap-2">
                         <Target className="w-3 h-3" />
                         AI Profiling
                     </span>
-                    <h2 className="text-2xl font-bold mt-2 text-white">
-                        {currentQuestion.category} <span className="text-slate-500 font-normal">Analysis</span>
+                    <h2 className="text-2xl font-bold mt-2 text-gray-800">
+                        {currentQuestion.category} <span className="text-gray-400 font-normal">Analysis</span>
                     </h2>
                 </div>
-                <span className="text-slate-500 font-mono text-xl">{currentIdx + 1} <span className="text-sm text-slate-700">/ {questions.length}</span></span>
+                <span className="text-gray-400 font-mono text-xl">{currentIdx + 1} <span className="text-sm text-gray-300">/ {questions.length}</span></span>
             </div>
 
             {/* 进度条 */}
-            <div className="h-1 w-full bg-white/5 rounded-full overflow-hidden">
+            <div className="h-1 w-full bg-gray-100 rounded-full overflow-hidden">
                 <motion.div
                     initial={{ width: 0 }}
                     animate={{ width: `${((currentIdx + 1) / questions.length) * 100}%` }}
-                    className="h-full bg-gradient-to-r from-cyan-500 to-purple-500"
+                    className="h-full bg-gradient-to-r from-amber-400 to-yellow-400"
                 />
             </div>
 
             <div className="space-y-6">
-                <h3 className="text-xl md:text-2xl font-medium leading-relaxed">
+                <h3 className="text-xl md:text-2xl font-medium leading-relaxed text-gray-800">
                     {currentQuestion.text}
-                    {currentQuestion.type === 'multiple' && <span className="text-sm text-cyan-400 ml-2 font-normal">(可多选)</span>}
+                    {currentQuestion.type === 'multiple' && <span className="text-sm text-amber-500 ml-2 font-normal">(可多选)</span>}
                 </h3>
 
                 {/* 选项渲染区域 */}
@@ -85,7 +85,7 @@ export default function QuestionnaireView({ questions, currentIdx, onAnswer, onP
                                 value={textInput}
                                 onChange={(e) => setTextInput(e.target.value)}
                                 placeholder="请输入您的回答..."
-                                className="w-full p-6 h-40 rounded-2xl bg-white/5 border border-white/10 text-white placeholder-slate-600 focus:outline-none focus:border-cyan-500/50 focus:bg-white/10 transition-all resize-none text-lg"
+                                className="w-full p-6 h-40 rounded-2xl bg-white border border-gray-200 text-gray-800 placeholder-gray-400 focus:outline-none focus:border-amber-400 focus:bg-amber-50/30 transition-all resize-none text-lg shadow-sm"
                             />
                         </div>
                     )}
@@ -106,20 +106,20 @@ export default function QuestionnaireView({ questions, currentIdx, onAnswer, onP
                                         onAnswer(opt);
                                     }
                                 }}
-                                className={`w-full p-6 text-left rounded-2xl border transition-all group flex justify-between items-center h-full
+                                className={`w-full p-6 text-left rounded-2xl border transition-all group flex justify-between items-center h-full shadow-sm
                                     ${isSelected
-                                    ? 'bg-cyan-500/20 border-cyan-500 text-white'
-                                    : 'bg-white/5 border-white/10 hover:border-cyan-500/50 hover:bg-cyan-500/10 text-slate-300 hover:text-white'
+                                    ? 'bg-amber-50 border-amber-400 text-gray-800'
+                                    : 'bg-white border-gray-200 hover:border-amber-300 hover:bg-amber-50/50 text-gray-600 hover:text-gray-800'
                                 }`}
                             >
                                 <span className="text-lg">{opt}</span>
 
                                 {currentQuestion.type === 'multiple' ? (
-                                    <div className={`w-6 h-6 rounded border flex items-center justify-center transition-colors ${isSelected ? 'bg-cyan-500 border-cyan-500' : 'border-slate-500 group-hover:border-cyan-400'}`}>
-                                        {isSelected && <Check className="w-4 h-4 text-black" />}
+                                    <div className={`w-6 h-6 rounded border flex items-center justify-center transition-colors ${isSelected ? 'bg-amber-500 border-amber-500' : 'border-gray-300 group-hover:border-amber-400'}`}>
+                                        {isSelected && <Check className="w-4 h-4 text-white" />}
                                     </div>
                                 ) : (
-                                    <ChevronRight className="w-5 h-5 opacity-0 group-hover:opacity-100 transition-opacity text-cyan-400 shrink-0" />
+                                    <ChevronRight className="w-5 h-5 opacity-0 group-hover:opacity-100 transition-opacity text-amber-500 shrink-0" />
                                 )}
                             </motion.button>
                         );
@@ -134,8 +134,8 @@ export default function QuestionnaireView({ questions, currentIdx, onAnswer, onP
                             disabled={isNextDisabled()}
                             className={`px-8 py-3 rounded-xl font-bold flex items-center space-x-2 transition-all
                                 ${isNextDisabled()
-                                ? 'bg-white/5 text-slate-500 cursor-not-allowed'
-                                : 'bg-cyan-500 text-black hover:bg-cyan-400 shadow-lg shadow-cyan-500/20'
+                                ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
+                                : 'bg-amber-500 text-white hover:bg-amber-400 shadow-lg shadow-amber-500/20'
                             }`}
                         >
                             <span>确认，下一题</span>
@@ -146,11 +146,11 @@ export default function QuestionnaireView({ questions, currentIdx, onAnswer, onP
             </div>
 
             {/* 底部导航栏 */}
-            <div className="pt-8 flex justify-between items-center border-t border-white/5 mt-4">
+            <div className="pt-8 flex justify-between items-center border-t border-gray-200 mt-4">
                 <div className="flex gap-4">
                     <button
                         onClick={onExit}
-                        className="text-slate-600 hover:text-red-400 flex items-center space-x-2 transition-colors text-sm px-4 py-2 hover:bg-red-500/10 rounded-lg"
+                        className="text-gray-400 hover:text-red-400 flex items-center space-x-2 transition-colors text-sm px-4 py-2 hover:bg-red-50 rounded-lg"
                     >
                         <ChevronLeft className="w-4 h-4" /> <span>退出</span>
                     </button>
@@ -158,13 +158,13 @@ export default function QuestionnaireView({ questions, currentIdx, onAnswer, onP
                     <button
                         onClick={onPrev}
                         disabled={isFirst}
-                        className={`flex items-center space-x-2 transition-colors text-sm px-4 py-2 rounded-lg ${isFirst ? 'text-slate-700 cursor-not-allowed' : 'text-slate-400 hover:text-white hover:bg-white/10'}`}
+                        className={`flex items-center space-x-2 transition-colors text-sm px-4 py-2 rounded-lg ${isFirst ? 'text-gray-300 cursor-not-allowed' : 'text-gray-500 hover:text-gray-800 hover:bg-gray-100'}`}
                     >
                         <ArrowLeft className="w-4 h-4" /> <span>上一题</span>
                     </button>
                 </div>
 
-                <div className="text-slate-600 text-xs">
+                <div className="text-gray-400 text-xs">
                     {currentQuestion.type === 'single' ? '点击选项自动跳转下一题' : '完成输入后点击确认按钮'}
                 </div>
             </div>

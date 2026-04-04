@@ -47,7 +47,7 @@ export default function ProfileCandidateView({ candidates, currentRound, onSelec
         >
             {/* --- 顶部：标题与轮次导航 --- */}
             <div className="text-center space-y-4 relative">
-                <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/20 text-purple-400 text-sm">
+                <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-amber-50 border border-amber-200 text-amber-600 text-sm">
                     <Bot className="w-4 h-4" /> <span>AI Profiling Process</span>
                 </div>
 
@@ -55,14 +55,14 @@ export default function ProfileCandidateView({ candidates, currentRound, onSelec
                     <button
                         onClick={() => setViewingRound(r => Math.max(1, r - 1))}
                         disabled={viewingRound <= 1}
-                        className="p-2 rounded-full hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+                        className="p-2 rounded-full hover:bg-gray-100 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
                     >
-                        <ChevronLeft className="w-6 h-6 text-slate-400" />
+                        <ChevronLeft className="w-6 h-6 text-gray-400" />
                     </button>
 
                     <div>
-                        <h2 className="text-3xl font-bold text-white">Round {viewingRound} / {currentRound}</h2>
-                        <p className="text-slate-400 text-sm mt-1">
+                        <h2 className="text-3xl font-bold text-gray-800">Round {viewingRound} / {currentRound}</h2>
+                        <p className="text-gray-500 text-sm mt-1">
                             {viewingRound === currentRound
                                 ? "请选择最符合您现状的一款画像"
                                 : "正在查看历史生成记录"}
@@ -72,16 +72,16 @@ export default function ProfileCandidateView({ candidates, currentRound, onSelec
                     <button
                         onClick={() => setViewingRound(r => Math.min(currentRound, r + 1))}
                         disabled={viewingRound >= currentRound}
-                        className="p-2 rounded-full hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+                        className="p-2 rounded-full hover:bg-gray-100 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
                     >
-                        <ChevronRight className="w-6 h-6 text-slate-400" />
+                        <ChevronRight className="w-6 h-6 text-gray-400" />
                     </button>
                 </div>
             </div>
 
             {/* --- 中部：统一 Tab 切换栏 --- */}
             <div className="flex justify-center">
-                <div className="flex p-1 bg-white/5 rounded-xl border border-white/10">
+                <div className="flex p-1 bg-gray-100 rounded-xl border border-gray-200">
                     {domains.map((tab) => {
                         const Icon = tab.icon;
                         const isSelected = activeTab === tab.id;
@@ -91,8 +91,8 @@ export default function ProfileCandidateView({ candidates, currentRound, onSelec
                                 onClick={() => setActiveTab(tab.id)}
                                 className={`flex items-center gap-2 px-6 py-2.5 rounded-lg transition-all font-medium text-sm
                                     ${isSelected
-                                    ? 'bg-cyan-500 text-black shadow-lg shadow-cyan-500/20'
-                                    : 'text-slate-400 hover:text-white hover:bg-white/5'
+                                    ? 'bg-amber-500 text-white shadow-lg shadow-amber-500/20'
+                                    : 'text-gray-500 hover:text-gray-800 hover:bg-gray-50'
                                 }`}
                             >
                                 <Icon className="w-4 h-4" />
@@ -137,24 +137,24 @@ export default function ProfileCandidateView({ candidates, currentRound, onSelec
                                 animate={{ opacity: 1, y: 0 }}
                                 exit={{ opacity: 0, y: -20 }}
                                 transition={{ delay: idx * 0.1 }}
-                                className="bg-white/5 border border-white/10 rounded-3xl p-6 backdrop-blur-xl flex flex-col relative overflow-hidden group hover:border-cyan-500/30 transition-colors"
+                                className="bg-white border border-gray-200 rounded-3xl p-6 shadow-sm flex flex-col relative overflow-hidden group hover:border-amber-300 transition-colors"
                             >
                                 {/* 背景光效 */}
-                                <div className={`absolute top-0 right-0 w-64 h-64 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none opacity-20 transition-colors ${isModelA ? 'bg-purple-500' : 'bg-cyan-500'}`}></div>
+                                <div className={`absolute top-0 right-0 w-64 h-64 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none opacity-20 transition-colors ${isModelA ? 'bg-orange-300' : 'bg-amber-300'}`}></div>
 
                                 {/* 头部信息 */}
                                 <div className="flex justify-between items-start mb-6 relative z-10">
                                     <div className="flex items-center gap-3">
-                                        <div className={`w-10 h-10 rounded-xl flex items-center justify-center font-bold text-lg ${isModelA ? 'bg-purple-500/20 text-purple-400' : 'bg-cyan-500/20 text-cyan-400'}`}>
+                                        <div className={`w-10 h-10 rounded-xl flex items-center justify-center font-bold text-lg ${isModelA ? 'bg-orange-100 text-orange-600' : 'bg-amber-100 text-amber-600'}`}>
                                             {isModelA ? 'A' : 'B'}
                                         </div>
                                         <div>
-                                            <h3 className="text-white font-bold text-lg">
+                                            <h3 className="text-gray-800 font-bold text-lg">
                                                 {isModelA ? 'DeepInsight Model' : 'QwenAnalysis Model'}
                                             </h3>
-                                            <div className="flex items-center gap-2 text-xs text-slate-500 font-mono">
+                                            <div className="flex items-center gap-2 text-xs text-gray-400 font-mono">
                                                 <span>Round {candidate.round}</span>
-                                                <span className="w-1 h-1 bg-slate-600 rounded-full"></span>
+                                                <span className="w-1 h-1 bg-gray-300 rounded-full"></span>
                                                 <span>{keywordsList.length} traits identified</span>
                                             </div>
                                         </div>
@@ -163,35 +163,35 @@ export default function ProfileCandidateView({ candidates, currentRound, onSelec
 
                                 {/* 描述摘要 */}
                                 <div className="mb-6 relative z-10">
-                                    <h4 className="text-xs font-bold text-slate-500 uppercase mb-2 flex items-center gap-1">
+                                    <h4 className="text-xs font-bold text-gray-400 uppercase mb-2 flex items-center gap-1">
                                         <User className="w-3 h-3" /> Summary
                                     </h4>
-                                    <p className="text-slate-300 text-sm leading-relaxed bg-black/20 p-4 rounded-xl border border-white/5 min-h-[80px]">
+                                    <p className="text-gray-600 text-sm leading-relaxed bg-gray-50 p-4 rounded-xl border border-gray-100 min-h-[80px]">
                                         {candidate.summary || "暂无描述"}
                                     </p>
                                 </div>
 
                                 {/* 关键词可视化 */}
                                 <div className="flex-1 mb-8 relative z-10">
-                                    <h4 className="text-xs font-bold text-slate-500 uppercase mb-3 flex items-center gap-1">
+                                    <h4 className="text-xs font-bold text-gray-400 uppercase mb-3 flex items-center gap-1">
                                         <Hash className="w-3 h-3" /> {domains.find(d => d.id === activeTab)?.label} Traits
                                     </h4>
                                     <div className="space-y-3">
                                         {keywordsList.length > 0 ? keywordsList.map((item, i) => (
                                             <div key={i} className="group/bar">
                                                 <div className="flex justify-between text-xs mb-1">
-                                                    <span className="text-slate-300">{item.key}</span>
-                                                    <span className="font-mono text-slate-600 group-hover/bar:text-cyan-400 transition-colors">{item.value.toFixed(2)}</span>
+                                                    <span className="text-gray-600">{item.key}</span>
+                                                    <span className="font-mono text-gray-400 group-hover/bar:text-amber-500 transition-colors">{item.value.toFixed(2)}</span>
                                                 </div>
-                                                <div className="h-1.5 bg-white/5 rounded-full overflow-hidden">
+                                                <div className="h-1.5 bg-gray-100 rounded-full overflow-hidden">
                                                     <div
-                                                        className={`h-full rounded-full transition-all duration-500 ${isModelA ? 'bg-purple-500/40 group-hover/bar:bg-purple-400' : 'bg-cyan-500/40 group-hover/bar:bg-cyan-400'}`}
+                                                        className={`h-full rounded-full transition-all duration-500 ${isModelA ? 'bg-orange-300 group-hover/bar:bg-orange-400' : 'bg-amber-300 group-hover/bar:bg-amber-400'}`}
                                                         style={{ width: `${Math.min(item.value * 20, 100)}%` }}
                                                     />
                                                 </div>
                                             </div>
                                         )) : (
-                                            <div className="text-center py-8 text-slate-600 text-sm italic border border-dashed border-white/10 rounded-xl">
+                                            <div className="text-center py-8 text-gray-400 text-sm italic border border-dashed border-gray-200 rounded-xl">
                                                 该维度下暂无显著特征
                                             </div>
                                         )}
@@ -204,8 +204,8 @@ export default function ProfileCandidateView({ candidates, currentRound, onSelec
                                     disabled={isRegenerating}
                                     className={`w-full py-4 rounded-xl font-bold flex items-center justify-center gap-2 transition-all relative z-10 group/btn disabled:opacity-50 disabled:cursor-not-allowed
                                         ${isModelA
-                                        ? 'bg-purple-600 hover:bg-purple-500 text-white shadow-lg shadow-purple-900/20'
-                                        : 'bg-cyan-600 hover:bg-cyan-500 text-white shadow-lg shadow-cyan-900/20'
+                                        ? 'bg-orange-500 hover:bg-orange-400 text-white shadow-lg shadow-orange-500/20'
+                                        : 'bg-amber-500 hover:bg-amber-400 text-white shadow-lg shadow-amber-500/20'
                                     }`}
                                 >
                                     <CheckCircle2 className="w-5 h-5 group-hover/btn:scale-110 transition-transform" />
@@ -222,24 +222,24 @@ export default function ProfileCandidateView({ candidates, currentRound, onSelec
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="mt-12 bg-white/5 border border-white/10 rounded-3xl p-8 backdrop-blur-sm"
+                    className="mt-12 bg-white border border-gray-200 rounded-3xl p-8 shadow-sm"
                 >
                     <div className="flex flex-col md:flex-row gap-6 items-start">
                         <div className="flex-1 space-y-2 w-full">
-                            <h3 className="text-lg font-bold text-white flex items-center gap-2">
+                            <h3 className="text-lg font-bold text-gray-800 flex items-center gap-2">
                                 <MessageSquarePlus className="w-5 h-5 text-orange-400" />
                                 对结果不满意？
                             </h3>
-                            <p className="text-slate-400 text-sm">
-                                请告诉 AI 您觉得哪里不准确（例如：“我不是极简主义者，我更喜欢复古风”），AI 将基于您的反馈进行自我修正。
-                                <span className="text-slate-500 ml-2">(剩余机会: {maxRound - currentRound})</span>
+                            <p className="text-gray-500 text-sm">
+                                请告诉 AI 您觉得哪里不准确（例如："我不是极简主义者，我更喜欢复古风"），AI 将基于您的反馈进行自我修正。
+                                <span className="text-gray-400 ml-2">(剩余机会: {maxRound - currentRound})</span>
                             </p>
                             <textarea
                                 value={feedback}
                                 onChange={(e) => setFeedback(e.target.value)}
                                 disabled={isRegenerating}
                                 placeholder="请输入您的具体反馈意见..."
-                                className="w-full mt-3 bg-black/30 border border-white/10 rounded-xl p-4 text-white placeholder-slate-600 focus:outline-none focus:border-orange-500/50 transition-colors h-24 resize-none disabled:opacity-50"
+                                className="w-full mt-3 bg-gray-50 border border-gray-200 rounded-xl p-4 text-gray-800 placeholder-gray-400 focus:outline-none focus:border-orange-400 transition-colors h-24 resize-none disabled:opacity-50"
                             />
                         </div>
                         <button
@@ -247,10 +247,10 @@ export default function ProfileCandidateView({ candidates, currentRound, onSelec
                             disabled={!feedback.trim() || isRegenerating}
                             className={`w-full md:w-auto px-8 py-4 font-bold rounded-xl shadow-lg transition-all flex items-center justify-center gap-2 shrink-0 md:self-end h-[136px]
                                 ${isRegenerating
-                                ? 'bg-orange-500/50 cursor-not-allowed text-white/70'
-                                : 'bg-orange-500 hover:bg-orange-400 text-black shadow-orange-500/20'
+                                ? 'bg-orange-300 cursor-not-allowed text-white/70'
+                                : 'bg-orange-500 hover:bg-orange-400 text-white shadow-orange-500/20'
                             }
-                                disabled:bg-white/5 disabled:text-slate-600 disabled:shadow-none
+                                disabled:bg-gray-100 disabled:text-gray-400 disabled:shadow-none
                             `}
                         >
                             {isRegenerating ? (
@@ -269,7 +269,7 @@ export default function ProfileCandidateView({ candidates, currentRound, onSelec
 
             {/* 达到最大轮次提示 */}
             {currentRound >= maxRound && viewingRound === currentRound && (
-                <div className="text-center py-4 text-slate-500 text-sm">
+                <div className="text-center py-4 text-gray-400 text-sm">
                     已达到最大优化轮次，请从上方结果中选择最合适的一项。
                 </div>
             )}

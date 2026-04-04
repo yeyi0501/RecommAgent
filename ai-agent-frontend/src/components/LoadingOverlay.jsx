@@ -11,10 +11,10 @@ export default function LoadingOverlay({ message }) {
             className="text-center py-20 space-y-6"
         >
             <div className="relative">
-                <div className="absolute inset-0 bg-cyan-500/20 blur-xl rounded-full"></div>
-                <Loader2 className="w-16 h-16 text-cyan-500 animate-spin relative z-10" />
+                <div className="absolute inset-0 bg-amber-400/20 blur-xl rounded-full"></div>
+                <Loader2 className="w-16 h-16 text-amber-500 animate-spin relative z-10" />
             </div>
-            <p className="text-xl font-medium animate-pulse text-cyan-100">{message}</p>
+            <p className="text-xl font-medium animate-pulse text-gray-600">{message}</p>
         </motion.div>
     );
 }

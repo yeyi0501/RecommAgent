@@ -44,29 +44,29 @@ export default function AuthView({ onLoginSuccess }) {
             <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="w-full max-w-md bg-white/5 border border-white/10 rounded-3xl p-8 backdrop-blur-xl"
+                className="w-full max-w-md bg-white border border-gray-200 rounded-3xl p-8 shadow-lg"
             >
-                <h2 className="text-3xl font-bold text-center mb-8 bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-purple-400">
+                <h2 className="text-3xl font-bold text-center mb-8 bg-clip-text text-transparent bg-gradient-to-r from-amber-500 to-yellow-500">
                     {isRegister ? '创建数字身份' : '连接神经元'}
                 </h2>
 
                 <div className="space-y-4">
                     <div className="relative">
-                        <User className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-500" />
+                        <User className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
                         <input
                             type="text"
                             placeholder="用户名"
-                            className="w-full bg-black/20 border border-white/10 rounded-xl py-4 pl-12 pr-4 focus:border-cyan-500/50 outline-none transition-colors text-white"
+                            className="w-full bg-gray-50 border border-gray-200 rounded-xl py-4 pl-12 pr-4 focus:border-amber-400 outline-none transition-colors text-gray-800"
                             value={username}
                             onChange={e => setUsername(e.target.value)}
                         />
                     </div>
                     <div className="relative">
-                        <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-500" />
+                        <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
                         <input
                             type="password"
                             placeholder="登录密码"
-                            className="w-full bg-black/20 border border-white/10 rounded-xl py-4 pl-12 pr-4 focus:border-cyan-500/50 outline-none transition-colors text-white"
+                            className="w-full bg-gray-50 border border-gray-200 rounded-xl py-4 pl-12 pr-4 focus:border-amber-400 outline-none transition-colors text-gray-800"
                             value={password}
                             onChange={e => setPassword(e.target.value)}
                             onKeyDown={e => e.key === 'Enter' && handleSubmit()}
@@ -77,17 +77,17 @@ export default function AuthView({ onLoginSuccess }) {
                 <button
                     onClick={handleSubmit}
                     disabled={loading}
-                    className="w-full mt-8 py-4 bg-cyan-500 rounded-xl font-bold hover:bg-cyan-400 transition-all flex items-center justify-center space-x-2 text-black"
+                    className="w-full mt-8 py-4 bg-amber-500 rounded-xl font-bold hover:bg-amber-400 transition-all flex items-center justify-center space-x-2 text-white"
                 >
                     {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : <span>{isRegister ? '立即注册' : '登 录'}</span>}
                     {!loading && <ArrowRight className="w-5 h-5" />}
                 </button>
 
-                <p className="text-center mt-6 text-slate-500 text-sm">
+                <p className="text-center mt-6 text-gray-400 text-sm">
                     {isRegister ? '已有账号？' : '首次访问？'}
                     <button
                         onClick={() => setIsRegister(!isRegister)}
-                        className="text-cyan-400 hover:text-cyan-300 ml-2 font-medium"
+                        className="text-amber-500 hover:text-amber-600 ml-2 font-medium"
                     >
                         {isRegister ? '直接登录' : '注册新身份'}
                     </button>

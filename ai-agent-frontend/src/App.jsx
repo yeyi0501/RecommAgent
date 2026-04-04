@@ -46,6 +46,7 @@ export default function App() {
 
     const taskPollingRef = useRef(null);
     const lastClearTimeRef = useRef(0);
+    const searchTypeRef = useRef(searchType);
 
     useEffect(() => {
         const token = localStorage.getItem('auth_token');
@@ -296,6 +297,7 @@ export default function App() {
     // --- 搜索逻辑 ---
     const handleSearchTypeChange = (newType) => {
         setSearchType(newType);
+        searchTypeRef.current = newType;
     };
 
     const handleRecommend = async (queryText = searchQuery, imageFile = null) => {
@@ -313,7 +315,7 @@ export default function App() {
         try {
             const formData = new FormData();
             formData.append('userId', user.id);
-            formData.append('type', searchType);
+            formData.append('type', searchTypeRef.current);
             if (queryText) formData.append('text', queryText);
             if (imageFile) formData.append('image', imageFile);
 
@@ -416,15 +418,17 @@ export default function App() {
     };
 
     const handleSearchResult = (data) => {
-        let finalType = searchType;
+        let finalType = searchTypeRef.current;
         if (data.items && data.items.length > 0) {
             const firstSource = data.items[0].source;
             if (firstSource === 'Bilibili') finalType = 'VIDEO';
             else if (firstSource === 'Dangdang') finalType = 'COMMODITY';
+            else if (firstSource === 'Zhihu') finalType = 'KNOWLEDGE';
         }
 
         setResultsCache(prev => ({ ...prev, [finalType]: data.items || [] }));
         setSearchType(finalType);
+        searchTypeRef.current = finalType;
         setView('recommend');
         setLoading(false);
         setClarificationQuestion(null);
@@ -460,29 +464,29 @@ export default function App() {
     };
 
     return (
-        <div className="min-h-screen bg-[#0a0a0c] text-slate-100 font-sans selection:bg-cyan-500/30">
+        <div className="min-h-screen bg-[#FFFDF7] text-gray-800 font-sans selection:bg-amber-200/50">
             {user && view !== 'auth' && (
-                <div className="fixed top-0 left-0 right-0 z-50 px-6 py-4 flex justify-between items-center bg-[#0a0a0c]/80 backdrop-blur-md border-b border-white/5 shadow-sm">
-                    <span className="font-bold text-lg tracking-tight bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
-                        AI AGENT SYSTEM <span className="text-xs text-slate-500 font-normal">v4.3</span>
+                <div className="fixed top-0 left-0 right-0 z-50 px-6 py-4 flex justify-between items-center bg-white/80 backdrop-blur-md border-b border-gray-200 shadow-sm">
+                    <span className="font-bold text-lg tracking-tight bg-gradient-to-r from-amber-500 to-yellow-500 bg-clip-text text-transparent">
+                        AI AGENT SYSTEM <span className="text-xs text-gray-400 font-normal">v4.3</span>
                     </span>
                     <div className="flex items-center gap-4">
-                        <button onClick={() => setView('dashboard')} className="flex items-center gap-2 text-sm text-slate-400 hover:text-white transition-colors">
+                        <button onClick={() => setView('dashboard')} className="flex items-center gap-2 text-sm text-gray-500 hover:text-gray-900 transition-colors">
                             <UserCircle className="w-5 h-5" />
                             <span className="font-medium">{user.username}</span>
                             {unreadCount > 0 && (
                                 <span className="bg-red-500 text-white text-[10px] px-1.5 rounded-full animate-pulse">{unreadCount}</span>
                             )}
                         </button>
-                        <div className="h-4 w-px bg-white/10" />
-                        <button onClick={handleLogout} className="text-xs text-red-400 hover:text-red-300">退出</button>
+                        <div className="h-4 w-px bg-gray-200" />
+                        <button onClick={handleLogout} className="text-xs text-red-400 hover:text-red-500">退出</button>
                     </div>
                 </div>
             )}
 
             <AnimatePresence>
                 {showToast && (
-                    <motion.div initial={{ y: -50, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -50, opacity: 0 }} className="fixed top-24 left-1/2 -translate-x-1/2 z-[60] bg-green-500/10 border border-green-500/20 text-green-400 px-6 py-3 rounded-full backdrop-blur-md flex items-center gap-2">
+                    <motion.div initial={{ y: -50, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -50, opacity: 0 }} className="fixed top-24 left-1/2 -translate-x-1/2 z-[60] bg-green-50 border border-green-200 text-green-600 px-6 py-3 rounded-full backdrop-blur-md flex items-center gap-2">
                         <CheckCircle className="w-4 h-4" /> <span>任务已提交后台处理</span>
                     </motion.div>
                 )}

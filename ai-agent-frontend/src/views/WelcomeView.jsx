@@ -10,20 +10,20 @@ export default function WelcomeView({ onStart, hasProfile, onBackToRecommend }) 
             exit={{ opacity: 0, y: -20 }}
             className="text-center space-y-8 py-20"
         >
-            <div className="inline-block p-4 rounded-2xl bg-gradient-to-br from-cyan-500/20 to-purple-500/20 border border-white/10 mb-4 shadow-[0_0_50px_rgba(34,211,238,0.2)]">
-                <Cpu className="w-16 h-16 text-cyan-400" />
+            <div className="inline-block p-4 rounded-2xl bg-gradient-to-br from-amber-100 to-yellow-100 border border-amber-200 mb-4 shadow-[0_0_50px_rgba(245,158,11,0.15)]">
+                <Cpu className="w-16 h-16 text-amber-500" />
             </div>
-            <h1 className="text-5xl md:text-6xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white via-cyan-100 to-slate-400">
+            <h1 className="text-5xl md:text-6xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-gray-800 via-amber-700 to-gray-500">
                 多维 AI 智能推荐
             </h1>
-            <p className="text-slate-400 text-lg max-w-lg mx-auto leading-relaxed">
+            <p className="text-gray-500 text-lg max-w-lg mx-auto leading-relaxed">
                 Agent 集群已就绪。通过深度画像分析与全网实时数据聚合，为您定制独一无二的消费与娱乐方案。
             </p>
 
             <div className="pt-8 flex flex-col items-center gap-4">
                 <button
                     onClick={onStart}
-                    className="px-10 py-4 bg-white text-black font-bold text-lg rounded-full hover:bg-cyan-400 transition-all hover:scale-105 active:scale-95 flex items-center space-x-3 shadow-xl hover:shadow-cyan-400/20 group"
+                    className="px-10 py-4 bg-amber-500 text-white font-bold text-lg rounded-full hover:bg-amber-400 transition-all hover:scale-105 active:scale-95 flex items-center space-x-3 shadow-xl hover:shadow-amber-400/20 group"
                 >
                     <Sparkles className="w-5 h-5 group-hover:animate-spin-slow" />
                     <span>{hasProfile ? "重新建立画像" : "开启画像评测"}</span>
@@ -34,7 +34,7 @@ export default function WelcomeView({ onStart, hasProfile, onBackToRecommend }) 
                 {hasProfile && (
                     <button
                         onClick={onBackToRecommend}
-                        className="px-8 py-3 bg-white/5 border border-white/10 text-slate-300 font-medium rounded-full hover:bg-white/10 hover:text-white transition-all flex items-center space-x-2"
+                        className="px-8 py-3 bg-gray-100 border border-gray-200 text-gray-600 font-medium rounded-full hover:bg-gray-200 hover:text-gray-800 transition-all flex items-center space-x-2"
                     >
                         <ShoppingBag className="w-4 h-4" />
                         <span>返回推荐中心</span>

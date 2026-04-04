@@ -27,6 +27,12 @@ backend.log
 
 # Local config
 SETUP_PROGRESS.md
+recommendAgents/src/main/resources/application-local.yml
+
+# Runtime data
+vector_store.json
+zhihu_cookies.json
+uploads/
 
 # Claude Code
 .claude/

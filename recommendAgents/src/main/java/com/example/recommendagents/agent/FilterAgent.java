@@ -68,9 +68,18 @@ public class FilterAgent {
         int targetCount = properties.getFilter().getTargetResultCount(); // 6
 
         // STEP 1: 优先查询向量数据库 (RAG)
-        logger.info(">>> [Filter] Step 1: 尝试从向量知识库检索 (Query: {})", queryText);
-        // 搜索 2倍 数量以供过滤
-        List<SearchItem> ragItems = ragService.searchInVectorDb(queryText, targetCount * 2, ragMinScore);
+        logger.info(">>> [Filter] Step 1: 尝试从向量知识库检索 (Query: {}, Type: {})", queryText, type);
+        // 搜索 4倍 数量以供过滤（因为后续要按 source 过滤，需要更多候选）
+        List<SearchItem> ragItems = ragService.searchInVectorDb(queryText, targetCount * 4, ragMinScore);
+
+        // 按搜索类型过滤 RAG 结果：只保留与当前类型匹配的来源
+        String expectedSource = getExpectedSource(type);
+        if (expectedSource != null && !ragItems.isEmpty()) {
+            ragItems = ragItems.stream()
+                    .filter(item -> expectedSource.equalsIgnoreCase(item.getSource()))
+                    .collect(Collectors.toList());
+            logger.info(">>> [Filter] RAG 结果按来源 [{}] 过滤后剩余: {} 条", expectedSource, ragItems.size());
+        }
 
         // 对 RAG 结果进行约束过滤 (如果有约束)
         if (hasConstraint && !ragItems.isEmpty()) {
@@ -406,6 +415,16 @@ public class FilterAgent {
         }
         // 确保返回非 null 列表
         return result != null ? result : new ArrayList<>();
+    }
+
+    /**
+     * 根据搜索类型返回对应的数据来源名称，用于过滤 RAG 结果
+     */
+    private String getExpectedSource(String type) {
+        if ("VIDEO".equalsIgnoreCase(type)) return "Bilibili";
+        if ("KNOWLEDGE".equalsIgnoreCase(type)) return "Zhihu";
+        if ("COMMODITY".equalsIgnoreCase(type)) return "Dangdang";
+        return null;
     }
 
     // 移除 ```json 标签和首尾空格，确保是合法的 JSON 数组

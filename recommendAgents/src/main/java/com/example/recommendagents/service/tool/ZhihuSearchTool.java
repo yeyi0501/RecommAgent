@@ -1,7 +1,10 @@
 package com.example.recommendagents.service.tool;
 
 import com.example.recommendagents.model.DomainModels.SearchItem;
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.openqa.selenium.By;
+import org.openqa.selenium.Cookie;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -12,15 +15,16 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
+import java.io.File;
 import java.time.Duration;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Random;
+import java.util.*;
 
 @Component
 public class ZhihuSearchTool extends BaseSeleniumTool {
 
     private static final Logger logger = LoggerFactory.getLogger(ZhihuSearchTool.class);
+    private static final String COOKIE_FILE = "./zhihu_cookies.json";
+    private static final ObjectMapper objectMapper = new ObjectMapper();
 
     @Value("${crawler.zhihu.limit:15}") private int zhihuLimit;
     @Value("${search.url.zhihu}") private String zhihuSearchUrl;
@@ -40,8 +44,14 @@ public class ZhihuSearchTool extends BaseSeleniumTool {
         try {
             driver = initBrowser(headless);
 
-            // 1. 登录 (现在会阻塞直到登录成功)
-            performLogin(driver);
+            // 1. 尝试用 Cookie 登录，失败则走账号密码登录
+            boolean loggedIn = tryLoginWithCookies(driver);
+            if (!loggedIn) {
+                logger.info(">>> [知乎] Cookie 登录失败，尝试账号密码登录...");
+                performLogin(driver);
+                // 登录成功后保存 Cookie
+                saveCookies(driver);
+            }
 
             // 2. 搜索
             logger.info(">>> [知乎] 登录成功，开始搜索: " + query);
@@ -97,12 +107,113 @@ public class ZhihuSearchTool extends BaseSeleniumTool {
                 }
             }
 
+            // 搜索成功后再次保存 Cookie（刷新有效期）
+            saveCookies(driver);
+
         } catch (Exception e) {
             logger.error(">>> [知乎] 抓取异常: " + e.getMessage());
         } finally {
             if (driver != null) driver.quit();
         }
         return items;
+    }
+
+    /**
+     * 尝试从文件加载 Cookie 并验证是否仍有效
+     */
+    private boolean tryLoginWithCookies(WebDriver driver) {
+        File cookieFile = new File(COOKIE_FILE);
+        if (!cookieFile.exists()) {
+            logger.info(">>> [知乎] Cookie 文件不存在，需要登录");
+            return false;
+        }
+
+        try {
+            // 先访问知乎域名（Cookie 需要在对应域名下才能设置）
+            driver.get("https://www.zhihu.com/");
+            randomSleep(1000, 2000);
+
+            // 从文件读取 Cookie
+            List<Map<String, Object>> cookieList = objectMapper.readValue(cookieFile,
+                    new TypeReference<List<Map<String, Object>>>() {});
+
+            for (Map<String, Object> cookieMap : cookieList) {
+                try {
+                    Cookie.Builder builder = new Cookie.Builder(
+                            (String) cookieMap.get("name"),
+                            (String) cookieMap.get("value")
+                    );
+                    if (cookieMap.get("domain") != null) builder.domain((String) cookieMap.get("domain"));
+                    if (cookieMap.get("path") != null) builder.path((String) cookieMap.get("path"));
+                    if (cookieMap.containsKey("isSecure") && Boolean.TRUE.equals(cookieMap.get("isSecure"))) {
+                        builder.isSecure(true);
+                    }
+                    if (cookieMap.containsKey("isHttpOnly") && Boolean.TRUE.equals(cookieMap.get("isHttpOnly"))) {
+                        builder.isHttpOnly(true);
+                    }
+                    // 恢复过期时间
+                    if (cookieMap.get("expiry") != null) {
+                        long expiryMs = ((Number) cookieMap.get("expiry")).longValue();
+                        builder.expiresOn(new Date(expiryMs));
+                    }
+                    driver.manage().addCookie(builder.build());
+                } catch (Exception e) {
+                    // 跳过无法添加的 Cookie
+                }
+            }
+
+            logger.info(">>> [知乎] 已加载 {} 条 Cookie，正在验证...", cookieList.size());
+
+            // 刷新页面，验证登录状态
+            driver.get("https://www.zhihu.com/");
+            randomSleep(2000, 3000);
+
+            // 检测是否已登录：已登录页面不会有登录按钮
+            String pageSource = driver.getPageSource();
+            boolean isLoggedIn = !driver.getCurrentUrl().contains("signin")
+                    && !pageSource.contains("立即登录")
+                    && !pageSource.contains("登录知乎");
+
+            if (isLoggedIn) {
+                logger.info(">>> [知乎] Cookie 登录成功！");
+            } else {
+                logger.info(">>> [知乎] Cookie 已失效");
+            }
+            return isLoggedIn;
+
+        } catch (Exception e) {
+            logger.warn(">>> [知乎] 加载 Cookie 异常: " + e.getMessage());
+            return false;
+        }
+    }
+
+    /**
+     * 将当前浏览器的 Cookie 保存到文件
+     */
+    private void saveCookies(WebDriver driver) {
+        try {
+            Set<Cookie> cookies = driver.manage().getCookies();
+            List<Map<String, Object>> cookieList = new ArrayList<>();
+
+            for (Cookie cookie : cookies) {
+                Map<String, Object> map = new HashMap<>();
+                map.put("name", cookie.getName());
+                map.put("value", cookie.getValue());
+                map.put("domain", cookie.getDomain());
+                map.put("path", cookie.getPath());
+                map.put("isSecure", cookie.isSecure());
+                map.put("isHttpOnly", cookie.isHttpOnly());
+                if (cookie.getExpiry() != null) {
+                    map.put("expiry", cookie.getExpiry().getTime());
+                }
+                cookieList.add(map);
+            }
+
+            objectMapper.writerWithDefaultPrettyPrinter().writeValue(new File(COOKIE_FILE), cookieList);
+            logger.info(">>> [知乎] 已保存 {} 条 Cookie 到文件", cookieList.size());
+        } catch (Exception e) {
+            logger.warn(">>> [知乎] 保存 Cookie 失败: " + e.getMessage());
+        }
     }
 
     private void performLogin(WebDriver driver) {
